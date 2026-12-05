@@ -1,0 +1,7 @@
+.ptext{
+    text-align: right;
+}
+.ptext2{
+    /* align-items: end; */
+    float:inline-end;
+}

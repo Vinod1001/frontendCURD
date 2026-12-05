@@ -1,0 +1,84 @@
+<p>page3 works!</p>
+<h2>Form Array</h2>
+
+<form [formGroup]="threeform">
+
+  <div formArrayName="users">
+
+    <div *ngFor="let item of users.controls; let i=index" [formGroupName]="i">
+
+      <input type="text" placeholder="First Name" formControlName="firstName">
+
+      <input type="text" placeholder="Last Name" formControlName="lastName">
+
+      <input type="email" placeholder="Email" formControlName="email">
+
+      <input type="text" placeholder="Mobile" formControlName="mobile">
+
+      <br><br>
+
+    </div>
+
+  </div>
+
+  <button (click)="addUser()">Add More</button>
+
+  <button (click)="submit()">Submit</button>
+
+</form>
+
+<hr>
+
+<table border="1">
+
+  <tr>
+    <th>First Name</th>
+    <th>Last Name</th>
+    <th>Email</th>
+    <th>Mobile</th>
+  </tr>
+
+  <tr *ngFor="let item of users.value">
+    <td>{{item.firstName}}</td>
+    <td>{{item.lastName}}</td>
+    <td>{{item.email}}</td>
+    <td>{{item.mobile}}</td>
+  </tr>
+
+</table>
+
+
+
+<select>select one 
+    <option>a</option>
+    <option value="">b</option>
+    <option value="">c</option>
+</select>
+
+
+<select name="" id="">
+    <option *ngFor="let its of fromeworks">
+        {{its}}
+    </option>
+</select>
+
+
+
+<select [(ngModel)]="selectedcontry">
+    <option *ngFor="let con of contrys">
+        {{con.name}}
+    </option>
+</select>
+<h4>selectedcontry:{{selectedcontry}}</h4>
+
+<div *ngFor="let sp of fromeworks">
+    <input type="checkbox">{{sp}}
+</div>
+
+<button (click)="selectbox()">select</button>
+<button (click)="unselectbox()">unselect</button>
+
+<div *ngFor="let lis of listt">
+    <input type="checkbox" [checked]="lis.checked">
+    {{lis.name}}
+</div>
